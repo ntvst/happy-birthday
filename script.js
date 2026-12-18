@@ -28,7 +28,7 @@ const EXTRA_PLAYLIST = {
 // Copy the example row to add as many songs as you like. Put the files in the project.
 const EXTRA_TRACKS = [
   {t:'Obsolete', a:'Tame Impala', d:'6:13', src:'Tame Impala - Obsolete.mp3', art:'img/1.jpg'}, 
-  {t:'Héroes del Silencio', a:'Maldito Duende', d:'4:14', src:'Héroes del Silencio - Maldito Duende.mp3', art:'img/2.jpg'},
+  {t:'Maldito Duende', a:'Héroes del Silencio', d:'4:14', src:'Héroes del Silencio - Maldito Duende.mp3', art:'img/2.jpg'},
 ];
 const MAIN_TRACK_COUNT = TRACKS.length;
 const ALL_TRACKS = [...TRACKS, ...EXTRA_TRACKS];
