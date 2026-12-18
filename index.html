@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0e1c">
+<title>for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@500;700&family=Cutive+Mono&family=Nunito:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,600&family=Rubik+Mono+One&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Слой фона: обои, наклейки по краям и гирлянда (зажигается, когда открывается скрапбук) ===== -->
+<div id="bg" aria-hidden="true">
+  <div id="stars"></div>
+  <img class="bgd d-star ds1" src="img/stars.png" alt="" draggable="false">
+  <img class="bgd d-star ds2" src="img/stars.png" alt="" draggable="false">
+  <div class="glow"></div>
+  <div id="lights"></div>
+</div>
+
+<!-- ===== Экран 1: открытка с тортом и котом ===== -->
+<section id="hero">
+  <h1 class="sr">Happy Birthday</h1>
+  <img class="hb" src="img/hb.webp" alt="Happy Birthday" draggable="false">
+  <p class="hi">Hiii <em id="nm"></em></p>
+  <div class="scene">
+    <div class="cakewrap">
+      <svg id="cake" viewBox="0 0 260 270" role="img" aria-label="Hand-drawn chocolate birthday cake">
+    <defs>
+      <filter id="chalkRough" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency=".055 .075" numOctaves="3" seed="8" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="chalkDust" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="dust"/>
+        <feDisplacementMap in="SourceGraphic" in2="dust" scale="1.8"/>
+      </filter>
+      <filter id="plateBlur" x="-30%" y="-100%" width="160%" height="300%">
+        <feGaussianBlur stdDeviation="5"/>
+      </filter>
+      <radialGradient id="flameGlow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".36"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+    </defs>
+
+    <!-- Мягкая тень и неровная меловая тарелка -->
+    <ellipse cx="130" cy="253" rx="116" ry="10" fill="#16090c" opacity=".48" filter="url(#plateBlur)"/>
+    <ellipse cx="130" cy="239" rx="123" ry="17" fill="#bcb2a2" opacity=".7" stroke="#8e8275" stroke-width="2" filter="url(#chalkRough)"/>
+    <ellipse cx="130" cy="235" rx="119" ry="15" fill="#eee7d8" stroke="#fff8e9" stroke-width="2.2" stroke-dasharray="3 2 1 3" filter="url(#chalkRough)"/>
+    <ellipse cx="130" cy="236" rx="101" ry="10" fill="none" stroke="#c2b7a5" stroke-width="2" stroke-dasharray="5 3 2 4" opacity=".85"/>
+
+    <!-- Нижний шоколадный ярус: живая, чуть неровная форма -->
+    <path d="M34 154 C43 148 62 145 88 145 C132 142 178 145 202 148 C217 150 226 153 226 157 L224 220 C203 231 174 235 132 235 C89 235 55 231 35 220 Z" fill="#482719" stroke="#9b7155" stroke-width="3.2" stroke-linejoin="round" filter="url(#chalkRough)"/>
+    <path d="M37 185 C60 190 79 187 98 190 C120 193 143 188 164 190 C187 192 207 188 224 184 L224 194 C200 199 180 201 157 198 C133 196 111 202 88 198 C67 195 51 198 36 194 Z" fill="#e5cda7" stroke="#f7e8c9" stroke-width="2.6" stroke-linejoin="round" filter="url(#chalkRough)"/>
+    <path d="M43 157 C47 175 43 194 47 216 M57 159 C60 176 55 198 61 222 M77 157 C79 174 76 203 80 225 M99 157 C102 180 96 205 101 229 M121 158 C123 179 119 206 124 231 M145 157 C148 178 143 204 148 230 M169 157 C171 176 168 202 173 226 M192 157 C194 176 191 202 196 223 M211 160 C211 178 210 199 214 216" fill="none" stroke="#d3a07b" stroke-width="2" stroke-linecap="round" opacity=".36" filter="url(#chalkDust)"/>
+    <path d="M45 164 l5 8 M67 207 l5 8 M91 169 l4 7 M111 216 l5 7 M154 168 l4 8 M181 211 l5 7 M202 174 l4 7" fill="none" stroke="#f1d4b1" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+
+    <!-- Волнистая глазурь по краю нижнего яруса -->
+    <path d="M35 155 C51 149 68 146 87 147 C111 143 135 145 155 146 C183 144 208 148 225 155 C218 160 218 170 214 174 C210 179 205 174 202 168 C198 160 194 158 190 166 C186 177 182 179 177 173 C171 167 170 158 165 158 C159 159 161 177 153 181 C146 185 143 178 141 170 C138 160 133 158 128 163 C122 169 127 184 118 186 C109 188 107 177 105 169 C101 157 96 157 92 164 C88 173 88 180 80 178 C73 175 75 160 68 158 C61 156 59 168 53 171 C46 173 43 162 35 155 Z" fill="#6c3a28" stroke="#c2916b" stroke-width="2.4" stroke-linejoin="round" filter="url(#chalkRough)"/>
+    <g id="d1" fill="#70412d" stroke="#c2916b" stroke-width="1.1" stroke-linejoin="round"></g>
+
+    <!-- Верхний ярус -->
+    <path d="M62 105 C75 99 96 96 126 96 C153 94 180 97 198 104 L198 153 C180 160 153 162 129 162 C102 162 79 159 62 152 Z" fill="#52301f" stroke="#ad805e" stroke-width="3" stroke-linejoin="round" filter="url(#chalkRough)"/>
+    <path d="M64 128 C86 133 106 130 126 133 C149 136 177 130 196 127 L197 137 C176 142 151 143 129 140 C104 138 85 143 63 137 Z" fill="#ead5b3" stroke="#fff0d4" stroke-width="2.5" filter="url(#chalkRough)"/>
+    <path d="M76 111 C79 125 76 140 81 153 M94 108 C97 121 93 142 98 157 M114 107 C116 125 114 145 117 158 M139 106 C142 124 138 145 142 159 M162 107 C165 124 162 143 166 157 M184 109 C185 125 183 142 188 153" fill="none" stroke="#e6bd95" stroke-width="1.8" opacity=".42" stroke-linecap="round"/>
+    <path d="M63 105 C84 98 105 96 128 96 C154 95 181 98 197 104 C191 112 192 121 185 125 C178 129 176 114 171 111 C165 107 162 119 157 122 C151 126 148 119 146 111 C143 103 138 102 133 109 C128 117 131 128 123 130 C115 132 113 123 111 116 C108 105 103 104 98 112 C92 121 91 129 84 127 C77 124 79 110 72 109 C69 109 66 111 63 113 Z" fill="#75452f" stroke="#c99a73" stroke-width="2.2" stroke-linejoin="round" filter="url(#chalkRough)"/>
+    <g id="d2" fill="#75452f" stroke="#c99a73" stroke-width="1.1" stroke-linejoin="round"></g>
+
+    <!-- Ягоды, посыпка и маленькие меловые штрихи -->
+    <g fill="#b83b50" stroke="#ef9aa0" stroke-width="1.8" filter="url(#chalkRough)">
+      <path d="M81 105 C82 98 90 98 94 104 C97 111 89 117 84 112 Z"/>
+      <path d="M97 109 C98 102 106 102 110 108 C113 115 105 119 100 115 Z"/>
+      <path d="M151 109 C153 102 161 102 164 108 C167 115 159 119 154 115 Z"/>
+      <path d="M167 105 C169 98 177 98 181 104 C184 111 176 117 171 112 Z"/>
+    </g>
+    <g fill="none" stroke="#ffe0c8" stroke-width="1.4" stroke-linecap="round" opacity=".85">
+      <path d="M85 103 l4 2 M101 107 l4 2 M155 107 l4 2 M171 103 l4 2"/>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-width="2.5">
+      <path d="M72 101 l6 2 M116 99 l6 -2 M145 97 l5 3 M187 101 l5 -1" stroke="#f0d9ad"/>
+      <path d="M124 111 l5 -3 M139 109 l5 1 M95 96 l4 3" stroke="#d99ca8"/>
+      <path d="M105 119 l4 -2 M178 119 l5 1" stroke="#b9c5a7"/>
+    </g>
+    <g fill="none" stroke="#e9cda9" stroke-width="1.4" stroke-linecap="round" opacity=".62">
+      <path d="M31 149 q-5 4 -2 9 M229 151 q5 3 1 8 M38 226 q8 5 14 3 M207 228 q8 -1 12 -5"/>
+      <path d="M53 141 l4 -3 M204 139 l4 3 M119 89 l5 -2 M143 88 l4 2"/>
+    </g>
+
+    <!-- Дополнительные сухие меловые штрихи и неровные контурные линии -->
+    <g class="cake-chalk" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+      <path d="M32 155 C49 145 77 145 101 143 C143 141 180 144 205 148 C219 150 228 155 226 160" stroke="#f2d8b8" stroke-width="1.8" stroke-dasharray="13 5 3 7" opacity=".72"/>
+      <path d="M36 158 C34 179 36 202 39 220 M43 158 C42 181 44 204 47 222 M222 159 C222 181 220 204 217 220" stroke="#d5a47f" stroke-width="2.1" stroke-dasharray="7 5 2 6" opacity=".56"/>
+      <path d="M63 105 C79 98 104 95 128 95 C158 94 181 98 197 104" stroke="#f0d9bc" stroke-width="1.7" stroke-dasharray="9 4 2 5" opacity=".78"/>
+      <path d="M65 109 C64 123 65 141 68 151 M193 109 C194 124 193 141 190 153" stroke="#d6ae8d" stroke-width="1.8" stroke-dasharray="5 4 2 5" opacity=".56"/>
+      <path d="M48 174 l8 5 M52 181 l5 3 M73 211 l7 4 M86 166 l5 5 M106 205 l7 4 M176 168 l6 4 M188 208 l8 3 M205 180 l6 3" stroke="#f0d1ad" stroke-width="2.2" opacity=".48"/>
+      <path d="M75 119 l5 2 M91 132 l7 2 M113 116 l5 2 M146 125 l5 2 M169 116 l5 2 M183 135 l5 2" stroke="#c98f6d" stroke-width="2.4" opacity=".55"/>
+      <path d="M42 230 q10 3 18 1 M69 234 q12 3 23 1 M150 235 q15 2 26 -1 M195 231 q10 0 17 -4" stroke="#fff0d4" stroke-width="1.5" stroke-dasharray="4 5 2 4" opacity=".72"/>
+      <path d="M28 151 q-4 5 0 10 M230 151 q4 5 0 10 M58 94 l5 -3 M197 94 l5 3 M115 88 l5 -2 M145 87 l5 2" stroke="#f5e1c5" stroke-width="1.7" opacity=".7"/>
+    </g>
+    <g class="cake-crumbs" fill="#f3d9bb" opacity=".5" pointer-events="none">
+      <circle cx="47" cy="195" r="1.2"/><circle cx="59" cy="178" r=".9"/><circle cx="70" cy="222" r="1.1"/>
+      <circle cx="94" cy="185" r=".8"/><circle cx="111" cy="227" r="1.1"/><circle cx="143" cy="178" r=".9"/>
+      <circle cx="160" cy="222" r="1.2"/><circle cx="181" cy="185" r=".8"/><circle cx="207" cy="203" r="1.1"/>
+      <circle cx="76" cy="143" r=".9"/><circle cx="105" cy="146" r=".8"/><circle cx="175" cy="143" r="1"/>
+    </g>
+
+    <!-- Свеча (сохраняет клик/клавиатурное задувание) -->
+    <g id="candle" tabindex="0" role="button" aria-label="Blow out the candle">
+      <rect x="100" y="10" width="60" height="100" fill="transparent"/>
+      <path d="M124 65 C125 60 135 60 136 65 L135 105 Q130 108 125 105 Z" fill="#efe2ce" stroke="#fff7e9" stroke-width="2" filter="url(#chalkRough)"/>
+      <path d="M124 75 l12 -6 M124 87 l12 -6 M125 99 l11 -6" fill="none" stroke="#c88e9c" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M127 64 l1 38" fill="none" stroke="#fff" stroke-width="1.4" opacity=".65"/>
+      <line x1="130" y1="62" x2="130" y2="56" stroke="#342322" stroke-width="2.2" stroke-linecap="round"/>
+      <circle class="flame" cx="130" cy="42" r="23" fill="url(#flameGlow)"/>
+      <path class="flame" d="M130 27 C137 37 143 46 132 55 C121 52 119 41 130 27 Z" fill="#f6bf56" stroke="#f8df9f" stroke-width="1.8" stroke-linejoin="round" filter="url(#chalkRough)"/>
+      <path class="flame" d="M130 40 C134 46 134 51 130 53 C126 50 127 45 130 40 Z" fill="#fff1cc"/>
+      <g class="smoke"><path d="M125 48 q-4 -5 1 -9 q6 -5 2 -10" fill="none" stroke="#f4eadb" stroke-width="3" stroke-linecap="round" opacity="0"/><circle cx="130" cy="44" r="5"/><circle cx="127" cy="44" r="4"/><circle cx="133" cy="44" r="4"/></g>
+    </g>
+  </svg>
+    </div>
+    <!-- Кот: тело + два уха отдельными слоями + два «века» для моргания -->
+    <button class="cat" id="cat" type="button" aria-label="Pet the fluffy cat">
+      <span class="cat-in">
+        <img class="cl" src="img/cat-base.png" alt="" draggable="false">
+        <img class="cl ear l" src="img/cat-ear-l.png" alt="" draggable="false">
+        <img class="cl ear r" src="img/cat-ear-r.png" alt="" draggable="false">
+        <i class="lid l"></i><i class="lid r"></i>
+      </span>
+    </button>
+  </div>
+  <p class="hint" id="hint">Click on the candle and make a wish</p>
+  <div class="prog" aria-hidden="true"><span id="pc" title="candle">🕯️</span><span id="pk" title="cat">🐾</span></div>
+</section>
+
+<!-- ===== Скрапбук (появляется поверх фона) ===== -->
+<main id="book" aria-label="Birthday scrapbook" inert>
+  <div class="stage">
+    <!-- Open page base: assets/note.webp is the trimmed notebook with transparency. -->
+    <div class="spread" aria-hidden="true"></div>
+
+    <!-- 0. Обложка: блокнот + место под твоё фото -->
+    <article class="pg" data-t="Cover">
+      <div class="face front cover">
+        <!-- Replace assets/cover.webp or change --cover-image in style.css.
+             The image fits the original page. The photo slot stays editable. -->
+        <div class="cover-image" aria-hidden="true"></div>
+        <img class="it dc " style="--i:0;--r:-4deg;left:14cqw;top:2.5cqh;width:62cqw" src="newimg/bday.png" alt="" draggable="false">
+        <img class="it dc c-cat" style="--i:1;--r:-5deg" src="img/sticker-cat.webp" alt="" draggable="false">
+        <img class="it dc " style="--i:2;--r:14deg;right:1cqw;bottom:2.5cqh;width:17cqw" src="newimg/star1.png" alt="" draggable="false">
+        <div class="inner">
+          <div class="it mat" style="--i:0;--r:-2deg">
+            <i class="tape t1"></i><i class="tape t2"></i>
+            <button class="slot sc" type="button" data-k="cover" aria-label="Add your photo"><span class="ph-in"><img alt=""></span><span class="add"><b>+</b><small>add your photo</small></span></button>
+          </div>
+          <p class="it c-swipe" style="--i:3">swipe to turn the page <span>→</span></p>
+        </div>
+      </div>
+      <div class="face back"></div>
+    </article>
+
+    <!-- 1. Why I love you: 4 листочка, нажми на листок, чтобы прочитать -->
+    <article class="pg" data-t="Why I love you">
+      <div class="face front paper why">
+        <span class="it pc" style="--i:0;left:0;top:0;width:22.0cqw;height:34.1cqw"><img src="newimg/piece3.png" alt="" draggable="false" style="width:22cqw;--rot:0deg"></span><span class="it pc" style="--i:0;right:0;bottom:0;width:22.0cqw;height:37.4cqw"><img src="newimg/piece5.png" alt="" draggable="false" style="width:22cqw;--rot:0deg"></span>
+        <img class="it dc " style="--i:3;--r:-6deg;left:8cqw;bottom:1cqh;width:19cqw" src="newimg/tulipp.png" alt="" draggable="false">
+        <img class="it dc " style="--i:4;--r:7deg;right:3cqw;bottom:1.5cqh;width:19cqw" src="newimg/teamo.png" alt="" draggable="false">
+        <div class="inner">
+          <h2 class="rn it" style="--i:0" data-rn="Why I love you"></h2>
+          <div class="collage" id="collage"></div>
+          <p class="it tapnote" style="--i:5">tap a note to read it</p>
+        </div>
+      </div>
+      <div class="face back"></div>
+    </article>
+
+    <!-- 2. Плейлист: список треков + виджет + полароид -->
+    <article class="pg" data-t="Playlist">
+      <div class="face front paper pl" id="pl">
+        <span class="it pc" style="--i:0;right:0;top:0;width:32.3cqw;height:17.0cqw"><img src="newimg/piece2.png" alt="" draggable="false" style="width:17cqw;--rot:90deg"></span><span class="it pc" style="--i:0;left:0;bottom:0;width:32.0cqw;height:18.0cqw"><img src="newimg/piece4.png" alt="" draggable="false" style="width:18cqw;--rot:-90deg"></span>
+        <div class="inner">
+          <!-- Replace assets/playlist.webp to change the paper-cut title. The file already has a transparent background. -->
+          <h2 class="playlist-title it" style="--i:0"><img src="assets/playlist.webp" alt="Playlist"></h2>
+          <div class="deck">
+            <figure class="pol it" style="--i:1;--r:-4deg"><img id="art" class="art" src="img/art-mamas.jpg" alt=""><img class="fr" src="newimg/frame.png" alt=""><img class="frame-bunny" src="newimg/bunny.png" alt="" draggable="false"><figcaption id="polcap" class="sr"></figcaption></figure>
+            <div class="wdg it" style="--i:2">
+              <div class="vin" aria-hidden="true"></div>
+              <div class="wcard">
+                <div class="wtop"><span>now playing</span>
+                  <svg class="wave" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8v0M6 4v8M10 1v14M14 5v6M18 3v10M22 7v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+                <p class="wt" id="wt"></p><p class="wa" id="wa"></p>
+                <div class="wbar"><i id="wf"></i></div>
+                <div class="wtime"><span id="wc">0:00</span><span id="wd">0:00</span></div>
+                <div class="wctl">
+                  <button class="wb" id="wp" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+                  <button class="wb big" id="wplay" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                  <button class="wb" id="wn" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3 class="rn sm tl-h it" style="--i:3" data-rn="track list"></h3>
+          <div class="tracks it" style="--i:3">
+            <i class="halftone"></i>
+            <ol id="tl"></ol>
+          </div>
+
+        </div>
+        <div class="playlist-overlay" id="playlist-overlay" hidden>
+          <section class="other" id="other" role="dialog" aria-modal="true" aria-labelledby="extra-title" tabindex="-1">
+            <button class="ox" id="oc" type="button" aria-label="Close extra playlist">×</button>
+            <header class="extra-header">
+              <img id="extra-cover" class="extra-cover" alt="Extra playlist cover" draggable="false">
+              <div><h4 id="extra-title"></h4><p id="extra-description"></p></div>
+            </header>
+            <h5 class="extra-label">track list</h5>
+            <div class="extra-tracks"><ol id="extra-tl"></ol></div>
+            <p class="onote" id="onote" role="status"></p>
+          </section>
+        </div>
+      </div>
+      <div class="face back"></div>
+    </article>
+
+    <!-- 3. Письмо: конверт сначала закрыт, по нажатию открывается; ниже календарь, справа книги -->
+    <article class="pg" data-t="Letter">
+      <div class="face front paper lt" id="lt">
+        <span class="it pc" style="--i:0;left:0;top:0;width:26.3cqw;height:30.0cqw"><img src="newimg/piece1.png" alt="" draggable="false" style="width:30cqw;--rot:-90deg"></span>
+        <img class="it dc " style="--i:4;--r:12deg;right:3cqw;top:1cqh;width:17cqw" src="newimg/tulipp2.png" alt="" draggable="false">
+        <img class="it dc " style="--i:3;--r:-4deg;left:9cqw;bottom:1cqh;width:34cqw" src="newimg/december19.png" alt="" draggable="false">
+        <img class="it dc " style="--i:5;--r:-14deg;left:6.5cqw;bottom:30.5cqh;width:13cqw" src="newimg/bow.png" alt="" draggable="false">
+        <img class="it dc " style="--i:3;--r:3deg;right:3cqw;bottom:1cqh;width:33cqw" src="newimg/books.png" alt="" draggable="false">
+        <div class="inner">
+          <h2 class="rn it" style="--i:0" data-rn="Letter"></h2>
+          <div class="envw it" style="--i:1"><div class="env" id="env" role="button" tabindex="0" aria-expanded="false" aria-controls="read" aria-label="Open the birthday letter">
+            <!-- assets/letter.webp is the paper. The matching envelope-closed, envelope-pocket and envelope-flap WebP files are configured in style.css. -->
+            <div class="e-back"></div>
+            <div class="e-card" aria-hidden="true"></div>
+            <div class="e-front"></div>
+            <div class="e-flap"></div>
+            <p class="e-to">To: <b id="to"></b></p>
+          </div></div>
+          <p class="hint2 it" style="--i:2" id="lh">Click to read</p>
+          <div class="read" id="read" role="region" aria-label="Birthday letter" inert>
+            <button class="rx" id="rc" aria-label="Fold the letter back">×</button>
+            <div class="sheet2"><div id="ltxt"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="face back"></div>
+    </article>
+
+    <!-- 4. Финал: твоя картинка с двумя полароидами, в каждый можно вставить фото -->
+    <article class="pg" data-t="The end">
+      <div class="face front paper end">
+        <img class="it dc " style="--i:3;--r:10deg;right:4cqw;bottom:2cqh;width:17cqw" src="newimg/heart.png" alt="" draggable="false">
+        <div class="inner">
+          <div class="it card" style="--i:0;--r:-1.5deg">
+            <i class="tape t1"></i><i class="tape t2"></i>
+            <div class="card-in"><img class="bgimg" src="img/end.jpg" alt="" draggable="false"><button class="slot sl" type="button" data-k="end1" aria-label="Add a photo" style="--clip:polygon(91.9% 42.95%,37.5% 38.98%,43.9% 3.41%,98.3% 7.39%);--bx:37.5%;--by:3.41%;--bw:60.80%;--bh:39.54%;--cx:67.9%;--cy:23.2%;--rot:6.5deg"><span class="ph-in"><img alt=""></span><span class="add"><b>+</b><small>add photo</small></span></button><button class="slot sl" type="button" data-k="end2" aria-label="Add a photo" style="--clip:polygon(26.2% 96.25%,14.8% 58.98%,71.6% 51.93%,82.9% 89.09%);--bx:14.8%;--by:51.93%;--bw:68.10%;--bh:44.32%;--cx:48.9%;--cy:74.1%;--rot:-11.0deg"><span class="ph-in"><img alt=""></span><span class="add"><b>+</b><small>add photo</small></span></button></div>
+          </div>
+          <p lang="ru" class="it e-foot" style="--i:2">Happy Birthday ♥</p>
+          <button class="it btn e-again" style="--i:3" id="again" type="button">Back to the start</button>
+        </div>
+      </div>
+      <div class="face back"></div>
+    </article>
+
+  </div>
+</main>
+
+<!-- Ambient audio paths and volume are configured together in script.js.
+     Both audio elements stay mounted so a pause preserves the playhead. -->
+<audio id="ambient" preload="auto" loop></audio>
+<audio id="playlist-audio" preload="metadata"></audio>
+<audio id="sfx-flip" src="audio/page-flip.mp3" preload="auto" playsinline></audio>
+<audio id="sfx-meow" src="audio/meow.mp3" preload="auto" playsinline></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
