@@ -28,7 +28,7 @@ const EXTRA_PLAYLIST = {
 // Copy the example row to add as many songs as you like. Put the files in the project.
 const EXTRA_TRACKS = [
   {t:'Obsolete', a:'Tame Impala', d:'6:13', src:'Tame Impala - Obsolete.mp3', art:'img/1.jpg'}, 
-  {t:'Maldito Duende', a:'Héroes del Silencio', d:'4:13', src:'heroes-del-silencio-maldito-duende.mp3', art:'img/2.jpg'},
+  {t:'Maldito Duende', a:'Héroes del Silencio', d:'4:13', src:'heroes-del-silencio-maldito-duende.mp3?v=4', art:'img/2.jpg'},
 ];
 const MAIN_TRACK_COUNT = TRACKS.length;
 const ALL_TRACKS = [...TRACKS, ...EXTRA_TRACKS];
@@ -414,7 +414,11 @@ function setTrack(index, autoplay = !au.paused || startingTrack) {
   playRequest++;
   startingTrack = autoplay;
   ti = (index + ALL_TRACKS.length) % ALL_TRACKS.length;
-  au.src = ALL_TRACKS[ti].src;
+  // Resolve from the page URL, reset the previous source and explicitly reload.
+  // This is more reliable when switching local audio files on mobile browsers.
+  au.pause();
+  au.src = new URL(ALL_TRACKS[ti].src, document.baseURI).href;
+  au.load();
   updateTrack();
   updatePlayButton();
   if (autoplay) play();

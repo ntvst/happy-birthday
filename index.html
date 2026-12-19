@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#4a0e1c">
 <title>for you</title>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@500;700&family=Cutive+Mono&family=Nunito:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,600&family=Rubik+Mono+One&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261219-4">
 </head>
 <body>
 
@@ -270,10 +270,10 @@
 <!-- Ambient audio paths and volume are configured together in script.js.
      Both audio elements stay mounted so a pause preserves the playhead. -->
 <audio id="ambient" preload="auto" loop></audio>
-<audio id="playlist-audio" preload="metadata"></audio>
+<audio id="playlist-audio" preload="metadata" playsinline webkit-playsinline></audio>
 <audio id="sfx-flip" src="audio/page-flip.mp3" preload="auto" playsinline></audio>
 <audio id="sfx-meow" src="audio/meow.mp3" preload="auto" playsinline></audio>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261219-4"></script>
 </body>
 </html>
